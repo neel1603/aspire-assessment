@@ -8,11 +8,13 @@ import CardsPage from '@/pages/CardsPage';
 import PaymentsPage from '@/pages/PaymentsPage';
 import CreditPage from '@/pages/CreditPage';
 import AccountPage from '@/pages/AccountPage';
+import { CardProvider } from '@/context/CardContext';
 
 export default function App() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
+      <CardProvider>
       <BrowserRouter>
         <Routes>
           <Route element={<MainLayout />}>
@@ -25,6 +27,7 @@ export default function App() {
           </Route>
         </Routes>
       </BrowserRouter>
+      </CardProvider>
     </ThemeProvider>
   );
 }

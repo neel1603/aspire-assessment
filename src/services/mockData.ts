@@ -1,0 +1,86 @@
+import type { Card } from '@/types/card';
+import type { Transaction } from '@/types/transaction';
+
+export const SEED_CARDS: Card[] = [
+  {
+    id: 'card-001',
+    cardholderName: 'Mark Henry',
+    cardNumber: '5647341124132020',
+    expiry: '12/29',
+    cvv: '456',
+    status: 'active',
+    createdAt: '2024-01-15T10:00:00Z',
+  },
+  {
+    id: 'card-002',
+    cardholderName: 'Mark Henry',
+    cardNumber: '9876543210005678',
+    expiry: '06/30',
+    cvv: '789',
+    status: 'active',
+    createdAt: '2024-06-20T14:30:00Z',
+  },
+];
+
+export const SEED_TRANSACTIONS: Transaction[] = [
+  {
+    id: 'tx-001',
+    cardId: 'card-001',
+    merchantName: 'Hamleys',
+    date: '2024-05-20T00:00:00Z',
+    amount: -150,
+    currency: 'S$',
+    category: 'business-finance',
+    description: 'Charged to debit card',
+  },
+  {
+    id: 'tx-002',
+    cardId: 'card-001',
+    merchantName: 'Emirates Airlines',
+    date: '2024-05-18T00:00:00Z',
+    amount: -1200,
+    currency: 'S$',
+    category: 'flights',
+    description: 'Charged to debit card',
+  },
+  {
+    id: 'tx-003',
+    cardId: 'card-001',
+    merchantName: 'Google Cloud',
+    date: '2024-05-15T00:00:00Z',
+    amount: -99,
+    currency: 'S$',
+    category: 'file-storage',
+    description: 'Charged to debit card',
+  },
+  {
+    id: 'tx-004',
+    cardId: 'card-001',
+    merchantName: 'Facebook Ads',
+    date: '2024-05-10T00:00:00Z',
+    amount: -500,
+    currency: 'S$',
+    category: 'megaphone',
+    description: 'Charged to debit card',
+  },
+  {
+    id: 'tx-005',
+    cardId: 'card-002',
+    merchantName: 'Amazon Web Services',
+    date: '2024-05-22T00:00:00Z',
+    amount: -320,
+    currency: 'S$',
+    category: 'file-storage',
+    description: 'Charged to debit card',
+  },
+  {
+    id: 'tx-006',
+    cardId: 'card-002',
+    merchantName: 'Singapore Airlines',
+    date: '2024-05-12T00:00:00Z',
+    amount: -850,
+    currency: 'S$',
+    category: 'flights',
+    description: 'Charged to debit card',
+  },
+];
