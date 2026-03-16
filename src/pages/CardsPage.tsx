@@ -5,6 +5,8 @@ import AvailableBalance from '@/components/cards/AvailableBalance';
 import TabSwitcher from '@/components/common/TabSwitcher';
 import ShowCardNumber from '@/components/cards/ShowCardNumber';
 import CardCarousel from '@/components/cards/CardCarousel';
+import CardActions from '@/components/cards/CardActions';
+import AddCardModal from '@/components/cards/AddCardModal';
 
 const TABS = [
   { label: 'My debit cards', value: 'my' },
@@ -15,13 +17,19 @@ export default function CardsPage() {
   const {
     cards,
     selectedCardId,
+    selectedCard,
     isLoading,
     showCardNumber,
     setShowCardNumber,
     selectCard,
+    addCard,
+    freezeCard,
+    unfreezeCard,
+    cancelCard,
   } = useCards();
 
   const [activeTab, setActiveTab] = useState('my');
+  const [addModalOpen, setAddModalOpen] = useState(false);
 
   if (isLoading) {
     return (
@@ -51,6 +59,22 @@ export default function CardsPage() {
           showNumber={showCardNumber}
         />
       </Box>
+
+      {selectedCard && (
+        <CardActions
+          card={selectedCard}
+          onFreeze={() => freezeCard(selectedCard.id)}
+          onUnfreeze={() => unfreezeCard(selectedCard.id)}
+          onCancel={() => cancelCard(selectedCard.id)}
+          onAddCard={() => setAddModalOpen(true)}
+        />
+      )}
+
+      <AddCardModal
+        open={addModalOpen}
+        onClose={() => setAddModalOpen(false)}
+        onSubmit={addCard}
+      />
     </Box>
   );
 }
