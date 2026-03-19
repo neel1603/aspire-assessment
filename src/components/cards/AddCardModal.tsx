@@ -8,6 +8,27 @@ import {
   Button,
 } from '@mui/material';
 
+const NAME_MIN_LENGTH = 2;
+const NAME_MAX_LENGTH = 50;
+const NAME_PATTERN = /^[a-zA-Z\s'-]+$/;
+
+export function validateCardName(value: string): string | null {
+  const trimmed = value.trim();
+
+  if (!trimmed) return 'Cardholder name is required';
+
+  if (trimmed.length < NAME_MIN_LENGTH)
+    return `Name must be at least ${NAME_MIN_LENGTH} characters`;
+
+  if (trimmed.length > NAME_MAX_LENGTH)
+    return `Name must be at most ${NAME_MAX_LENGTH} characters`;
+
+  if (!NAME_PATTERN.test(trimmed))
+    return 'Name can only contain letters, spaces, hyphens, and apostrophes';
+
+  return null;
+}
+
 interface AddCardModalProps {
   open: boolean;
   onClose: () => void;
@@ -31,14 +52,14 @@ export default function AddCardModal({ open, onClose, onSubmit }: AddCardModalPr
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const trimmed = name.trim();
-    if (!trimmed) {
-      setError('Card name is required');
+    const validationError = validateCardName(name);
+    if (validationError) {
+      setError(validationError);
       return;
     }
 
     setSubmitting(true);
-    await onSubmit(trimmed);
+    await onSubmit(name.trim());
     setSubmitting(false);
     onClose();
   };
@@ -67,6 +88,7 @@ export default function AddCardModal({ open, onClose, onSubmit }: AddCardModalPr
             fullWidth
             margin="dense"
             autoComplete="off"
+            inputProps={{ maxLength: NAME_MAX_LENGTH }}
           />
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2 }}>
