@@ -2,7 +2,7 @@
 
 ## Live Demo
 
-[https://aspire-assessment-lyart.vercel.app](aspire-assessment-lyart.vercel.app)
+([aspire-assessment-lyart.vercel.app](https://aspire-assessment-lyart.vercel.app))
 
 ## Tech Stack
 
